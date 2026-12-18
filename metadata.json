@@ -1,0 +1,8 @@
+{
+  "name": "Remix CustomAI — Universal AI API Frontend",
+  "description": "A no-code universal AI API frontend. Connect to any AI model instantly without building your own frontend—supporting OpenAI, Anthropic, Google Gemini, HuggingFace, and 25+ AI services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

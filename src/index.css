@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #050508;
+    color: #f4f4f5;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Authentic frosted glassmorphism matching CustomAI's original aesthetic */
+.glass-nav {
+  background: linear-gradient(180deg, rgba(225, 225, 225, 0.13) 0%, rgba(225, 225, 225, 0.03) 100%);
+  -webkit-backdrop-filter: blur(30px);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: translate3d(0, 0, 0);
+}
+
+.glass-panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+.glass-subpanel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.glass-card {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.022) 100%);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-input {
+  background: rgba(8, 8, 14, 0.6);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Global 6px purple-gradient scrollbar styling across Chrome, Edge, Safari, and Firefox */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+  background: #15151D;
+  border-radius: 20px;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #A78BFA 0%, #7C3AED 100%);
+  border-radius: 20px;
+  transition: background 200ms ease, box-shadow 200ms ease;
+}
+
+html::-webkit-scrollbar-thumb:horizontal,
+body::-webkit-scrollbar-thumb:horizontal,
+*::-webkit-scrollbar-thumb:horizontal {
+  background: linear-gradient(90deg, #A78BFA 0%, #7C3AED 100%);
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #C4B5FD 0%, #8B5CF6 100%);
+  box-shadow: 0 0 8px rgba(139, 92, 246, 0.55);
+}
+
+html::-webkit-scrollbar-thumb:horizontal:hover,
+body::-webkit-scrollbar-thumb:horizontal:hover,
+*::-webkit-scrollbar-thumb:horizontal:hover {
+  background: linear-gradient(90deg, #C4B5FD 0%, #8B5CF6 100%);
+  box-shadow: 0 0 8px rgba(139, 92, 246, 0.55);
+}
+
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Standard Firefox scrollbar styling isolated so Blink keeps custom WebKit gradient thumbs */
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  body,
+  *,
+  *::before,
+  *::after {
+    scrollbar-width: thin;
+    scrollbar-color: #7C3AED #15151D;
+  }
+}
+
+@keyframes violet-dot-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.75);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 6px rgba(139, 92, 246, 0);
+  }
+}
+
+.violet-pulse-dot {
+  animation: violet-dot-pulse 2s ease-in-out infinite;
+}
+
+/* 3D Frosted Glass Tile Styling for Hero Scattered AI Provider Logos */
+.hero-glass-tile-3d {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.035) 55%,
+    rgba(139, 92, 246, 0.11) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 20px 42px -12px rgba(0, 0, 0, 0.85),
+    0 6px 22px rgba(139, 92, 246, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.30),
+    inset 1px 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 -5px 12px rgba(0, 0, 0, 0.40);
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.hero-glass-tile-3d:hover,
+.hero-glass-tile-3d:focus-visible {
+  border-color: rgba(167, 139, 250, 0.55);
+  box-shadow:
+    0 24px 48px -10px rgba(0, 0, 0, 0.9),
+    0 0 28px rgba(139, 92, 246, 0.32),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -4px 10px rgba(139, 92, 246, 0.18);
+}
+
+@keyframes hero-float-y {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.hero-float-slow {
+  animation: hero-float-y 7.5s ease-in-out infinite;
+}
+
+.hero-float-med {
+  animation: hero-float-y 5.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
