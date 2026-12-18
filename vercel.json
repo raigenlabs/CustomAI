@@ -4,7 +4,7 @@
   "functions": {
     "server.ts": {
       "maxDuration": 300,
-      "includeFiles": "dist/index.html"
+      "includeFiles": "dist/**"
     }
   }
 }
