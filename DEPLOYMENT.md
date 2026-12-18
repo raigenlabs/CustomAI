@@ -24,7 +24,7 @@ The copy step deliberately merges files into `public/`; it does not clear that d
 
 ## 2. Vercel Deployment
 
-CustomAI uses both a frontend and an Express API. Vercel detects the root-level `server.ts` Express entrypoint and runs it as a Vercel Function. The build also copies the Vite frontend output into `public/`, which Vercel serves as static assets.
+CustomAI uses both a frontend and an Express API. Vercel detects the root-level `server.ts` Express entrypoint and runs it as a Vercel Function. The build also copies the Vite frontend output into `public/`, which Vercel serves from its CDN. On Vercel, Express handles API requests; it does not serve the frontend through `express.static()` or an Express SPA catch-all.
 
 ### Import the repository
 
@@ -42,7 +42,7 @@ The repository's `vercel.json` supplies the build command and function configura
 - **Install Command**: `npm install` (or Vercel's detected npm install command)
 - **Root Directory**: repository root
 
-Vercel's Express integration serves static files placed in `public/` and routes application requests to the Express function. The build script copies the Vite output into `public/` while preserving the existing logo and provider assets. The function's `includeFiles: "dist/**"` setting includes the built `dist/index.html` used by the Express SPA fallback. Vercel's Express integration does not use `express.static()` as its static-file hosting mechanism.
+Vercel serves static files placed in `public/` from its CDN and routes backend requests to the Express function. The build script copies the Vite output into `public/` while preserving the existing logo and provider assets. The function's `includeFiles: "dist/**"` setting keeps the Vite build available inside the function bundle for diagnostics or server-side use. Vercel's Express integration does not use `express.static()` as its static-file hosting mechanism, so the Express server skips its local static middleware and SPA catch-all when `VERCEL` is set. For local production, Express serves `dist/` and resolves it from the repository working directory.
 
 ### Runtime behaviour and limits
 
