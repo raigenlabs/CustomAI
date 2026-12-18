@@ -10,7 +10,7 @@ import {
   validateProviderRequest,
   type ProxyChatPayload,
   type ProxyImagePayload,
-} from './src/shared/providers';
+} from './src/shared/providers.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
