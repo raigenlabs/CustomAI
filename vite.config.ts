@@ -6,6 +6,12 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Keep Vite output separate from the checked-in public assets. The build
+    // script copies the completed client bundle into public/ for Vercel's CDN.
+    build: {
+      outDir: 'dist',
+      emptyOutDir: true,
+    },
     plugins: [
       react(),
       tailwindcss(),
