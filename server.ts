@@ -355,22 +355,27 @@ async function createServer() {
       appType: 'spa',
     });
     app.use(vite.middlewares);
-  } else if (!process.env.VERCEL) {
-    // Local production runs from the repository root via "npm start".
-    // server.ts is bundled to dist/server.mjs, so __dirname points at dist
-    // in that build; resolving another "dist" relative to __dirname would
-    // incorrectly look for dist/dist. Use the process working directory.
-    const distDir = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res, next) => {
-      res.sendFile(path.join(distDir, 'index.html'), (err) => {
+  } else {
+    // Serve the built SPA from the Express function as a reliable fallback.
+    // Vercel may serve public assets from its CDN first; including public/**
+    // in the function bundle also guarantees the app shell is available
+    // whenever a request is routed to this function.
+    const clientDir = process.env.VERCEL
+      ? path.resolve(__dirname, 'public')
+      : path.resolve(process.cwd(), 'dist');
+
+    app.use(express.static(clientDir));
+    app.get('*', (req, res, next) => {
+      // Never turn unknown API endpoints into an HTML 200 response.
+      if (req.path === '/api' || req.path.startsWith('/api/')) {
+        next();
+        return;
+      }
+      res.sendFile(path.join(clientDir, 'index.html'), (err) => {
         if (err) next(err);
       });
     });
   }
-  // On Vercel, static files (including public/index.html and /assets/*) are
-  // served by Vercel's CDN before requests reach this Express function.
-  // Do not use express.static() or an Express catch-all for the SPA there.
 
   // Keep a final error handler so route/file errors are logged and returned
   // as a controlled response instead of leaving the function in a bad state.
