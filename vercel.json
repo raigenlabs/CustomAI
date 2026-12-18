@@ -4,7 +4,10 @@
   "functions": {
     "server.ts": {
       "maxDuration": 300,
-      "includeFiles": "dist/**"
+      "includeFiles": [
+        "dist/**",
+        "public/**"
+      ]
     }
   }
 }
