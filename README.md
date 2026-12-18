@@ -130,7 +130,7 @@ npm start
 
 - **[API Documentation](./API.md)** — REST & SSE endpoints, request/response schemas, and error handling
 - **[Security Policy](./SECURITY.md)** — Zero-retention architecture, SSRF protections, and vulnerability reporting
-- **[Deployment Guide](./DEPLOYMENT.md)** — Docker, Cloud Run, Render, Fly.io, and Nginx SSE configuration
+- **[Deployment Guide](./DEPLOYMENT.md)** — Vercel, Docker, Cloud Run, Render, Fly.io, and Nginx SSE configuration
 - **[Contributing Guide](./CONTRIBUTING.md)** — How to add new providers, run tests, and submit pull requests
 - **[Code of Conduct](./CODE_OF_CONDUCT.md)** — Community standards
 - **[MIT License](./LICENSE)** — Open-source licensing terms
