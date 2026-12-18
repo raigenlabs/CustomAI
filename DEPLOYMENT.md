@@ -24,7 +24,7 @@ The copy step deliberately merges files into `public/`; it does not clear that d
 
 ## 2. Vercel Deployment
 
-CustomAI uses both a frontend and an Express API. The Vercel setup therefore publishes the built frontend as static files and runs the existing `server.ts` Express application as a Vercel Function for API and application routes.
+CustomAI uses both a frontend and an Express API. Vercel detects the root-level `server.ts` Express entrypoint and runs it as a Vercel Function. The build also copies the Vite frontend output into `public/`, which Vercel serves as static assets.
 
 ### Import the repository
 
@@ -37,12 +37,12 @@ CustomAI uses both a frontend and an Express API. The Vercel setup therefore pub
 
 The repository's `vercel.json` supplies the build command and function configuration. Confirm the project uses:
 
-- **Build Command**: `npm run build`
-- **Output Directory**: `public`
+- **Build Command**: `npm run build` (also set in `vercel.json`)
+- **Output Directory**: leave the framework default; do not override it with `dist` or `public`
 - **Install Command**: `npm install` (or Vercel's detected npm install command)
 - **Root Directory**: repository root
 
-Do not override the output directory with `dist`: Vercel serves the merged static site from `public/`. The Express function also includes `dist/**`, because its production SPA fallback reads `dist/index.html`.
+Vercel's Express integration serves static files placed in `public/` and routes application requests to the Express function. The build script copies the Vite output into `public/` while preserving the existing logo and provider assets. The function's `includeFiles: "dist/**"` setting includes the built `dist/index.html` used by the Express SPA fallback. Vercel's Express integration does not use `express.static()` as its static-file hosting mechanism.
 
 ### Runtime behaviour and limits
 
