@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "server.ts": {
+      "maxDuration": 300,
+      "includeFiles": "dist/index.html"
+    }
+  }
+}
