@@ -138,5 +138,5 @@ npm start
 ---
 
 <div align="center">
-Maintained by <a href="https://github.com/raigenlabs"><strong>Raigen Labs</strong></a> · Licensed under the <a href="./LICENSE">MIT License</a>
+Maintained by <a href="https://github.com/raigenlabs"><strong>raigenlabs</strong></a> · Licensed under the <a href="./LICENSE">MIT License</a>
 </div>
